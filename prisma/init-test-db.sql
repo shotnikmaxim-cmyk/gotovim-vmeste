@@ -1,0 +1,1 @@
+CREATE DATABASE gotovim_vmeste_test OWNER CURRENT_USER;

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f0df" />
+    <meta name="description" content="Кулинарные мастер-классы, на которые хочется прийти голодным и уйти с друзьями." />
+    <title>Готовим вместе — мастер-классы со вкусом</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Готовим вместе — на главную">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 42 42"><path d="M21 5c2.4 4.3 7 6.4 11.6 6.2C32 19 27.1 24 21 24S10 19 9.4 11.2C14 11.4 18.6 9.3 21 5Z"/><path d="M21 23v12M16 35h10"/></svg></span>
+        <span>готовим<span class="brand-light">вместе</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация"><a href="#catalog">Расписание</a><a href="#about">Как это работает</a></nav>
+      <div class="top-actions"><button class="text-action" id="createWorkshop" hidden>Создать встречу</button><button class="text-action" id="myBookings" hidden>Мои записи</button><button class="account-button" id="accountButton"><span class="account-dot"></span><span id="accountLabel">Войти</span></button></div>
+    </header>
+
+    <main id="home">
+      <section class="hero page-shell">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-spark">✳</span> Еда сближает</div>
+          <h1>Хороший вечер<br />начинается <em>с теста.</em></h1>
+          <p>Замесить, попробовать, посмеяться. Выбирай кухню — остальное приготовим вместе.</p>
+          <a class="button button-primary hero-cta" href="#catalog">Найти свой мастер-класс <span aria-hidden="true">↘</span></a>
+          <div class="hero-note"><span class="note-avatars"><i>А</i><i>М</i><i>Л</i></span><span>Маленькие группы, большие порции</span></div>
+        </div>
+        <div class="hero-art" aria-label="Иллюстрация тарелки свежей пасты" role="img">
+          <div class="art-sun"></div><span class="art-caption">сделано<br />с аппетитом</span>
+          <svg class="pasta-art" viewBox="0 0 520 520" aria-hidden="true">
+            <path class="plate-shadow" d="M93 277c0-102 75-185 167-185s167 83 167 185-75 185-167 185S93 379 93 277Z"/>
+            <path class="plate" d="M72 256C72 154 155 72 257 72s185 82 185 184-83 184-185 184S72 358 72 256Z"/>
+            <path class="plate-inner" d="M116 256c0-78 63-141 141-141s141 63 141 141-63 141-141 141-141-63-141-141Z"/>
+            <path class="sauce" d="M144 259c0-63 51-114 114-114 55 0 99 39 111 90-18-15-39-21-60-17-20 4-36 19-53 30-22 15-48 18-68 5-18-11-28-25-44-31Z"/>
+            <g class="noodles" fill="none" stroke-linecap="round">
+              <path d="M155 225c26-27 56-23 76-5 20 18 42 20 64-2 23-22 54-22 78-2"/><path d="M148 249c24-24 47-18 68 2 22 21 45 26 70 4 27-25 55-23 86-1"/><path d="M151 273c21-19 42-16 60 4 24 27 52 33 80 7 25-24 52-24 76-6"/><path d="M164 298c18-14 37-12 53 5 24 27 55 36 84 8 19-18 38-20 57-10"/><path d="M181 320c16-11 30-8 43 7 20 22 42 27 65 9 19-15 35-20 52-16"/>
+            </g>
+            <g class="tomatoes"><circle cx="208" cy="195" r="13"/><circle cx="333" cy="207" r="10"/><circle cx="304" cy="329" r="13"/><path d="m208 177 4 8 8 1-6 6 1 8-7-4-7 4 2-8-6-6 8-1Z"/></g>
+            <g class="herbs"><path d="M245 190c-22-29-47-24-43-4 3 12 23 14 43 4Z"/><path d="M245 190c5-34 28-43 34-24 4 13-13 25-34 24Z"/><path d="M245 190c-2 12-6 21-12 28"/><path d="M353 290c-19-24-39-20-36-3 3 10 19 12 36 3Z"/><path d="M353 290c4-28 23-36 28-20 4 11-11 21-28 20Z"/><path d="M353 290c-2 9-5 17-10 23"/></g>
+            <circle class="pepper" cx="273" cy="224" r="3"/><circle class="pepper" cx="189" cy="303" r="3"/><circle class="pepper" cx="348" cy="245" r="3"/><circle class="pepper" cx="260" cy="351" r="2.5"/>
+          </svg>
+          <div class="art-sticker"><span>свежая<br />паста</span><b>✳</b></div>
+          <div class="art-leaf leaf-one"></div><div class="art-leaf leaf-two"></div>
+        </div>
+      </section>
+
+      <section class="ticker" aria-label="Наши занятия"><div class="ticker-track"><span>месим</span><b>✳</b><span>лепим</span><b>✳</b><span>пробуем</span><b>✳</b><span>делимся</span><b>✳</b><span>месим</span><b>✳</b><span>лепим</span><b>✳</b><span>пробуем</span><b>✳</b><span>делимся</span><b>✳</b></div></section>
+
+      <section class="catalog page-shell" id="catalog">
+        <div class="section-heading"><div><div class="eyebrow eyebrow-dark"><span class="eyebrow-spark">✳</span> Ближайшие встречи</div><h2>Выбирай, что <em>готовить.</em></h2></div><p>Все ингредиенты уже ждут тебя.<br />Нужен только аппетит.</p></div>
+        <form class="filters" id="filterForm">
+          <label class="search-field"><span class="visually-hidden">Поиск по мастер-классам</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.2 4.2"/></svg><input name="search" type="search" placeholder="Паста, хлеб, специи…" /></label>
+          <label><span class="visually-hidden">Кухня</span><select name="cuisine"><option value="">Любая кухня</option><option>Итальянская кухня</option><option>Французская кухня</option><option>Японская кухня</option><option>Грузинская кухня</option><option>Выпечка</option><option>Индийская кухня</option></select></label>
+          <label><span class="visually-hidden">Город</span><input name="city" type="text" placeholder="Город" value="Москва" /></label>
+          <label><span class="visually-hidden">Сортировка</span><select name="sort"><option value="soonest">Сначала ближайшие</option><option value="price-asc">Сначала дешевле</option><option value="price-desc">Сначала дороже</option></select></label>
+          <button class="filter-submit" type="submit" aria-label="Найти мастер-классы"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 4.2 4.2"/></svg></button>
+        </form>
+        <div class="results-line"><span id="resultCount">Подбираем встречи…</span><button class="clear-filters" id="clearFilters" type="button">Сбросить фильтры</button></div>
+        <div class="workshop-grid" id="workshopGrid" aria-live="polite"></div>
+        <div class="pagination" id="pagination" hidden><button id="prevPage" aria-label="Предыдущая страница">←</button><span id="pageLabel">1 / 1</span><button id="nextPage" aria-label="Следующая страница">→</button></div>
+      </section>
+
+      <section class="about" id="about">
+        <div class="about-inner page-shell">
+          <div class="about-stamp" aria-hidden="true"><span>лучше<br />вместе</span><b>✳</b></div>
+          <div class="about-copy"><div class="eyebrow"><span class="eyebrow-spark">✳</span> Не нужен опыт</div><h2>Здесь можно<br />пересолить.</h2><p>Шеф подскажет, соседи по столу помогут, а всё приготовленное — твоё. Приходи один или зови компанию.</p><a href="#catalog" class="about-link">Выбрать встречу <span>↘</span></a></div>
+          <div class="about-list"><div><span>01</span><p>Небольшие группы<br />до 12 человек</p></div><div><span>02</span><p>Продукты и фартук<br />уже на месте</p></div><div><span>03</span><p>Ужин, который<br />готовили сами</p></div></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 42 42"><path d="M21 5c2.4 4.3 7 6.4 11.6 6.2C32 19 27.1 24 21 24S10 19 9.4 11.2C14 11.4 18.6 9.3 21 5Z"/><path d="M21 23v12M16 35h10"/></svg></span><span>готовим<span class="brand-light">вместе</span></span></a><span>Сделано с аппетитом · Москва</span><a href="/api/docs">API для любопытных ↗</a></footer>
+
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Закрыть окно">×</button><div class="modal-content" id="modalContent"></div></section>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

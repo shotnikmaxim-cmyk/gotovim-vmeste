@@ -1,0 +1,64 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  PARTICIPANT
+  ORGANIZER
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+}
+
+model User {
+  id           String     @id @default(uuid())
+  name         String
+  email        String     @unique
+  passwordHash String
+  role         Role       @default(PARTICIPANT)
+  createdAt    DateTime   @default(now())
+  workshops    Workshop[]
+  bookings     Booking[]
+}
+
+model Workshop {
+  id             String     @id @default(uuid())
+  title          String
+  description    String
+  cuisine        String
+  city           String
+  venue          String
+  startsAt       DateTime
+  durationMins   Int
+  price          Int
+  capacity       Int
+  coverColor     String     @default("#ef563d")
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+  organizerId    String
+  organizer      User       @relation(fields: [organizerId], references: [id], onDelete: Cascade)
+  bookings       Booking[]
+
+  @@index([startsAt, cuisine, city])
+  @@index([organizerId])
+}
+
+model Booking {
+  id          String        @id @default(uuid())
+  status      BookingStatus @default(CONFIRMED)
+  createdAt   DateTime      @default(now())
+  userId      String
+  workshopId  String
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workshop    Workshop      @relation(fields: [workshopId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, workshopId])
+  @@index([workshopId, status])
+}
